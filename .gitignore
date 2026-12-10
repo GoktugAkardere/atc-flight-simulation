@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Sanal ortam
+havayolu_env/
+venv/
+.venv/
+
+# macOS
+.DS_Store
+
+# Oyuncuya özel kayıt
+highscore.txt

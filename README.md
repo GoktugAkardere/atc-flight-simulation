@@ -8,61 +8,118 @@ A 2D Air Traffic Control simulation built with Python & Pygame.
 ## 🇬🇧 English
 
 ### 📌 Overview
-This project is an interactive 2D Air Traffic Control (ATC) simulation. The primary objective is to safely guide incoming aircraft onto the runway located at the center of the screen while managing wind drift, fuel levels, and air traffic density.
+An interactive 2D Air Traffic Control simulation. Guide incoming aircraft safely onto the runways while managing wind drift, storms, fuel levels, runway closures and traffic density, all on a realistic radar screen.
 
 ### ✨ Key Features
-* **Career & Endless Modes:** Progress through daily landing targets or test your limits in Endless mode.
-* **Dynamic Wind System:** Wind direction and speed change periodically, affecting aircraft trajectories.
-* **Fuel & MAYDAY Management:** Low-fuel aircraft trigger emergency visual/audio alerts and require priority landing.
-* **Tower Shop & Upgrades:** Spend budget earned from successful landings on upgrades:
-  * **Precision Radar:** Extended flight path trails.
-  * **Wind Shield:** Reduces wind drift effect by 30%.
-  * **Autopilot Assist:** Faster and sharper turning controls.
-  * **Time Bender:** Slows down time (Bullet-Time mechanism).
-* **Audio System:** Sound effects for selection, landing, collision, and emergency alarms.
+* **Career & Endless Modes:** Progress through 5 daily shifts with rising landing targets, or play Endless mode (unlocked from the start) for a high score.
+* **5 Aircraft Types:**
+
+| Type | From day | Behaviour | Reward |
+|---|---|---|---|
+| Airliner | 1 | Balanced passenger jet | $100 |
+| Cessna | 1 | Slow and agile, strongly affected by wind | $80 |
+| Heavy (A380) | 2 | Turns slowly, large collision zone, cannot use the short runway | $200 |
+| Helicopter | 2 | Very slow, lands from any heading, can use the helipad | $60 |
+| Fighter Jet | 3 | Very fast, low fuel | $250 |
+
+* **Two Runways:** Main runway 09/27, plus short runway 18/36 from day 3.
+* **Hospital Helipad:** Only helicopters can land here.
+* **Runway Closures (NOTAM):** Runways close temporarily due to random events.
+* **Storm Cells:** Drift with the wind. Aircraft inside are shaken off course and burn extra fuel.
+* **Holding & Speed Control:** Put aircraft in a holding pattern or change their speed to manage traffic.
+* **Fuel & MAYDAY:** Low-fuel aircraft trigger alerts and pay a bonus when landed. Landing into the wind pays a headwind bonus.
+* **Tower Shop & Upgrades:** Precision Radar, Wind Shield (reduces wind drift and storm turbulence), Autopilot Assist, Time Bender (slow motion).
+* **Realistic Radar:** Terrain, coastline, range rings, rotating sweep, ILS approach paths and waypoints.
+* **Audio System:** Sound effects for selection, landing, collision and emergency alarms.
 
 ### 🎮 Controls
-* **Left Mouse Click:** Select an aircraft.
-* **Left / Right Arrow Keys:** Adjust heading / steer aircraft.
-* **SPACE:** Activate Time Bender (if purchased from shop).
-* **F:** Toggle Fullscreen.
-* **ESC:** Return to Main Menu.
-* **R:** Restart match on Game Over screen.
+| Key | Action |
+|---|---|
+| Left click | Select an aircraft |
+| ← / → | Steer the selected aircraft |
+| ↑ / ↓ | Speed up / slow down |
+| H | Toggle holding pattern |
+| SPACE | Time Bender (if purchased) |
+| F | Toggle fullscreen |
+| N | Start next shift (in the shop) |
+| R | Back to menu after Game Over |
+| ESC | Main menu |
+
+### 🛬 Landing Rules
+* While over a runway, the aircraft must fly parallel to it: heading 075–105 or 255–285 for 09/27, 345–015 or 165–195 for 18/36.
+* Helicopters can land from any heading.
+* Closed runways and banned types (Heavy on the short runway) cannot land.
+* A collision or an aircraft running out of fuel ends the game.
 
 ### 💻 How to Install & Play
-1. Ensure you have [Python 3](https://www.python.org/) installed on your system.
-2. Clone this repository or download it as a ZIP and extract it.
-3. Open your terminal/command prompt, navigate to the game folder, and install the required library:
-   `pip install pygame`
-4. Start the simulation:
-   `python3 main.py` (or `python main.py` on Windows)
+Requires Python 3.10 or newer.
+```bash
+git clone https://github.com/GoktugAkardere/atc-flight-simulation.git
+cd atc-flight-simulation
+python3 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python3 main.py                 # Windows: python main.py
+```
 
 ---
 
 ## 🇹🇷 Türkçe
 
 ### 📌 Genel Bakış
-Bu proje, Python ve Pygame kütüphanesi kullanılarak geliştirilmiş bir Hava Trafik Kontrol simülasyonudur. Amacınız, hava sahasına giren uçakları birbirine çarptırmadan ve yakıtlarını tüketmeden piste güvenle indirmektir.
+Python ve Pygame ile geliştirilmiş bir hava trafik kontrol simülasyonu. Amacınız, hava sahasına giren uçakları birbirine çarptırmadan ve yakıtları bitmeden pistlere güvenle indirmek. Bunu yaparken rüzgâr, fırtınalar, kapanan pistler ve yoğun trafikle başa çıkmanız gerekiyor.
 
 ### ✨ Özellikler
-* **Kariyer ve Sonsuz Mod:** Günlük iniş hedeflerini tamamlayarak gün gün ilerleyin veya Sonsuz Modda rekor kırın.
-* **Dinamik Rüzgar Sistemi:** Belli aralıklarla yön ve şiddet değiştiren rüzgar mekaniği.
-* **Yakıt ve MAYDAY Alarmı:** Yakıtı azalan uçaklar sesli ve görsel acil durum uyarısı verir.
-* **Kule Mağazası ve Geliştirmeler:** İndirdiğiniz uçaklardan kazandığınız bütçe ile mağazadan hassas radar, rüzgar kalkanı, otopilot ve zamanı yavaşlatma gücü satın alın.
+* **Kariyer ve Sonsuz Mod:** 5 günlük vardiyada iniş hedeflerini tamamlayarak ilerleyin ya da baştan açık olan Sonsuz Mod'da rekor kırın.
+* **5 Uçak Tipi:**
+
+| Tip | Hangi günden itibaren | Özelliği | Ödül |
+|---|---|---|---|
+| Airliner | 1 | Dengeli yolcu jeti | $100 |
+| Cessna | 1 | Yavaş ve çevik, rüzgârdan çok etkilenir | $80 |
+| Heavy (A380) | 2 | Ağır döner, çarpışma alanı büyük, kısa piste inemez | $200 |
+| Helikopter | 2 | Çok yavaş, her yönden iner, helipadi kullanabilir | $60 |
+| Fighter Jet | 3 | Çok hızlı, yakıtı az | $250 |
+
+* **İki Pist:** Ana pist 09/27. 3. günden itibaren kısa pist 18/36 açılıyor.
+* **Hastane Helipadi:** Yalnızca helikopterler inebiliyor.
+* **Pist Kapanmaları (NOTAM):** Pistler rastgele olaylarla kısa süreliğine kapanabiliyor.
+* **Fırtına Hücreleri:** Rüzgârla sürükleniyor. İçinden geçen uçak sarsılıyor ve fazladan yakıt yakıyor.
+* **Holding ve Hız Komutu:** Uçakları bekletip ya da hızlarını değiştirip trafiği düzenleyebiliyorsunuz.
+* **Yakıt ve MAYDAY:** Yakıtı azalan uçaklar uyarı veriyor ve indirilince bonus kazandırıyor. Rüzgâra karşı iniş de ek bonus veriyor.
+* **Kule Mağazası:** Hassas radar, rüzgâr kalkanı (rüzgâr ve fırtına etkisini azaltır), otopilot ve zamanı yavaşlatma.
+* **Gerçekçi Radar:** Arazi, kıyı şeridi, menzil halkaları, dönen tarama ışını, ILS yaklaşma hatları ve waypoint'ler.
 * **Ses Efektleri:** İniş, seçim, alarm ve çarpışma sesleri.
 
 ### 🎮 Kontroller
-* **Sol Tık:** Uçak seçme.
-* **Sağ / Sol Ok Tuşları:** Seçili uçağın yönünü değiştirme.
-* **BOŞLUK (Space):** Zamanı yavaşlatma (Mağazadan satın alındıysa).
-* **F:** Tam ekran modu.
-* **ESC:** Ana menüye dönüş.
-* **R:** Oyun bittiğinde yeniden başlatma.
+| Tuş | İşlev |
+|---|---|
+| Sol tık | Uçak seç |
+| ← / → | Seçili uçağı döndür |
+| ↑ / ↓ | Hızlandır / yavaşlat |
+| H | Holding (bekleme) aç/kapat |
+| BOŞLUK (Space) | Zamanı yavaşlat (mağazadan alındıysa) |
+| F | Tam ekran |
+| N | Mağazadan sonraki vardiyaya geç |
+| R | Oyun bittiğinde menüye dön |
+| ESC | Ana menü |
+
+### 🛬 İniş Kuralları
+* Uçak pistin üzerindeyken pist yönüne paralel uçmalı. 09/27 için yön 075–105 ya da 255–285, 18/36 için 345–015 ya da 165–195 olmalı.
+* Helikopterler her yönden inebilir.
+* Kapalı piste ve yasaklı tipe (kısa piste Heavy) iniş yapılamaz.
+* İki uçak çarpışırsa ya da bir uçağın yakıtı biterse oyun biter.
 
 ### 💻 Kurulum ve Çalıştırma
-1. Bilgisayarınızda [Python 3](https://www.python.org/)'ün yüklü olduğundan emin olun.
-2. Bu depoyu ZIP dosyası olarak indirin ve klasöre çıkartın.
-3. Terminal veya Komut İstemi'ni (CMD) açıp oyun klasörünün içine girin ve oyun motorunu kurun:
-   `pip install pygame`
-4. Simülasyonu başlatın:
-   `python3 main.py` (Windows kullanıyorsanız `python main.py`)
+Python 3.10 ya da daha yeni bir sürüm gerekiyor. Yukarıdaki komutları kullanın. Depoyu ZIP olarak da indirebilirsiniz; klasöre girip `pip install -r requirements.txt` ve ardından `python3 main.py` çalıştırmanız yeterli.
+
+---
+
+### 📁 Project Structure / Dosya Yapısı
+| File | Contents |
+|---|---|
+| `main.py` | Game loop, controls, scoring, landing logic |
+| `aircraft.py` | Aircraft types, movement, holding, speed, drawing |
+| `runways.py` | Runways, helipad, runway closures |
+| `weather.py` | Wind and storm cells |
+| `ui.py` | Radar background, menu, HUD, shop, sounds |
