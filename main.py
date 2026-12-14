@@ -22,7 +22,7 @@ def main():
     pygame.init()
     logical_size = (1000, 750)
     screen = pygame.display.set_mode(logical_size, pygame.SCALED)
-    pygame.display.set_caption("Air Traffic Control Simulation V3")
+    pygame.display.set_caption("Air Traffic Control Simulation V4")
     clock = pygame.time.Clock()
 
     ui_manager = UIManager()

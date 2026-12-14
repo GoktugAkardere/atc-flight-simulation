@@ -60,7 +60,7 @@ class UIManager:
         dim.fill((5, 10, 20, 170))
         surface.blit(dim, (0, 0))
         t_lbl = self.huge_font.render("AIR TRAFFIC CONTROL", True, WHITE)
-        s_lbl = self.font.render("SIMULATION V3.0", True, LIGHT_BLUE)
+        s_lbl = self.font.render("SIMULATION V4.0", True, LIGHT_BLUE)
         surface.blit(t_lbl, t_lbl.get_rect(center=(SCREEN_WIDTH // 2, 200)))
         surface.blit(s_lbl, s_lbl.get_rect(center=(SCREEN_WIDTH // 2, 250)))
 
@@ -179,8 +179,8 @@ class UIManager:
                 bg.blit(t, t.get_rect(center=tp))
 
         # Waypoint'ler (hayali isimler)
-        for (wx, wy, name) in [(150, 120, "ESKAR"), (860, 140, "BOLUT"), (130, 640, "KARYA"),
-                               (870, 620, "DENZA"), (500, 80, "TOROS"), (500, 690, "AYDIN")]:
+        for (wx, wy, name) in [(150, 120, "ESKAR"), (600, 190, "BOLUT"), (130, 640, "KARYA"),
+                               (870, 620, "DENZA"), (500, 80, "TOROS"), (420, 675, "AYDIN")]:
             pygame.draw.polygon(bg, (110, 170, 200), [(wx, wy - 6), (wx - 5, wy + 4), (wx + 5, wy + 4)], 1)
             bg.blit(self.font.render(name, True, (110, 170, 200)), (wx + 8, wy - 7))
         # VOR istasyonu

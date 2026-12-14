@@ -3,6 +3,14 @@
 A 2D Air Traffic Control simulation built with Python & Pygame.  
 *Python ve Pygame kullanılarak geliştirilmiş 2B Hava Trafik Kontrol simülasyonu.*
 
+<p align="center">
+  <img src="screenshots/gameplay.png" alt="Gameplay / Oynanış" width="720">
+</p>
+
+<p align="center">
+  <img src="screenshots/menu.png" alt="Main menu / Ana menü" width="360">
+</p>
+
 ---
 
 ## 🇬🇧 English
